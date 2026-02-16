@@ -1,61 +1,51 @@
-# JSON Group By & Sort API (Spring Boot)
+# JSON GroupBy & Sort API
 
-A backend REST API built using **Spring Boot** that supports **dynamic GROUP BY and SORT BY operations on JSON data**, backed by an in-memory **H2 database**.  
-This project demonstrates clean backend architecture, REST API design, Java Streams usage, and basic JUnit testing.
+A Spring Boot REST API that demonstrates **JSON Group By and Sort operations** using **Java Streams**, **Spring Data JPA**, and an **H2 in-memory database**.  
+The project also includes **JUnit 5 + MockMvc tests** to validate API behavior.
+
+---
+
+## 📌 Problem Statement
+
+Build a backend REST API that:
+- Stores JSON records
+- Supports dynamic **grouping** of records
+- Supports dynamic **sorting** in ascending and descending order
+- Follows clean backend architecture and best practices
 
 ---
 
 ## 🚀 Features
 
-- REST APIs to fetch records
-- Dynamic **GROUP BY** on fields (`category`, `type`)
-- Dynamic **SORT BY** on fields (`amount`, `category`, `type`)
-- Ascending / Descending sort support
+- Persist records using Spring Data JPA
+- Fetch all records
+- Group records dynamically by:
+  - `category`
+  - `type`
+- Sort records dynamically by:
+  - `amount`
+  - `category`
+  - `type`
+- Ascending and descending sort support
 - In-memory H2 database (no setup required)
-- JPA + Hibernate for persistence
-- JUnit + MockMvc tests
-- Clean layered architecture (Controller → Service → Repository)
+- REST API testing using JUnit 5 and MockMvc
+- Clean layered architecture (Controller, Service, Repository)
 
 ---
 
-## 🛠️ Tech Stack
+## 🛠 Tech Stack
 
 - Java 17
-- Spring Boot 3.x
-- Spring Web
+- Spring Boot
 - Spring Data JPA
 - H2 Database
+- Gradle
 - JUnit 5
 - MockMvc
-- Gradle
 
 ---
 
-## 📂 Project Structure
-
-src
-├── main
-│ ├── java/com/example/jsongroupby
-│ │ ├── controller
-│ │ │ └── RecordController.java
-│ │ ├── service
-│ │ │ └── RecordService.java
-│ │ ├── repository
-│ │ │ └── RecordRepository.java
-│ │ ├── entity
-│ │ │ └── RecordEntity.java
-│ │ └── JsonGroupByApiApplication.java
-│ └── resources
-└── test
-└── java/com/example/jsongroupby
-└── RecordControllerTest.java
-
-
----
-
-## 🧾 Data Model
-
-**RecordEntity**
+## 📦 RecordEntity Structure
 
 ```json
 {
@@ -64,36 +54,75 @@ src
   "type": "Expense",
   "amount": 200
 }
+📂 Project Structure
+src
+├── main
+│   ├── java
+│   │   └── com.example.jsongroupby
+│   │       ├── controller
+│   │       │   └── RecordController.java
+│   │       ├── service
+│   │       │   └── RecordService.java
+│   │       ├── repository
+│   │       │   └── RecordRepository.java
+│   │       ├── entity
+│   │       │   └── RecordEntity.java
+│   │       └── JsonGroupByApiApplication.java
+│   └── resources
+│       └── application.yml
+└── test
+    └── java
+        └── com.example.jsongroupby
+            └── RecordControllerTest.java
 ▶️ How to Run the Application
-1️⃣ Clone the repository
-git clone <your-repository-url>
+Clone the repository
+git clone https://github.com/<your-username>/json-groupby-api.git
 cd json-groupby-api
-2️⃣ Run the application
+Run the application
 ./gradlew bootRun
-The application will start at:
-
+Application runs at
 http://localhost:8080
 🔗 API Endpoints
-📌 Get all records
+Get all records
 GET /api/records
 Response:
 
 [
   {
+    "id": 1,
     "category": "Food",
     "type": "Expense",
-    "amount": 200,
-    "id": 1
+    "amount": 200
   }
 ]
-📌 Group records
+Group records
 Group by category:
 
 GET /api/records/group-by?field=category
 Group by type:
 
 GET /api/records/group-by?field=type
-📌 Sort records
+Response example:
+
+{
+  "Food": [
+    {
+      "id": 1,
+      "category": "Food",
+      "type": "Expense",
+      "amount": 200
+    }
+  ],
+  "Travel": [
+    {
+      "id": 3,
+      "category": "Travel",
+      "type": "Expense",
+      "amount": 1500
+    }
+  ]
+}
+Sort records
 Sort by amount (ascending):
 
 GET /api/records/sort?field=amount&order=asc
@@ -101,39 +130,51 @@ Sort by amount (descending):
 
 GET /api/records/sort?field=amount&order=desc
 🧪 Running Tests
-This project uses JUnit 5 and MockMvc for testing.
+This project includes JUnit 5 and MockMvc tests for REST endpoints.
 
 Run all tests using:
 
 ./gradlew test
-Expected output:
+Successful execution:
 
 BUILD SUCCESSFUL
-🧠 Key Concepts Demonstrated
+🧠 Key Concepts Used
 Java Streams (groupingBy, Comparator)
 
 RESTful API design
 
-Clean separation of concerns
+Spring Boot auto-configuration
 
-In-memory database usage
+Dependency Injection
 
-Unit & integration testing
+Layered backend architecture
 
-Gradle build management
+In-memory database for fast execution
+
+Unit and integration testing
+
+📌 Notes
+Sample data is preloaded using CommandLineRunner
+
+H2 database resets on every application restart
+
+No external database configuration required
 
 ✅ Assignment Status
-✔ APIs implemented
+ Group By functionality
 
-✔ Group By functionality completed
+ Sort functionality
 
-✔ Sort By functionality completed
+ REST APIs
 
-✔ Unit tests passing
+ JPA persistence
 
-✔ Ready for submission
+ Unit & integration tests
+
+ Clean code structure
+
+ Ready for submission
 
 👤 Author
 Abhijeet Gupta
 Backend / Java Developer
-Spring Boot | Java | REST APIs
